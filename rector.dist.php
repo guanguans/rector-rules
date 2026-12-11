@@ -36,6 +36,7 @@ use Rector\Php55\Rector\String_\StringClassNameToClassConstantRector;
 use Rector\PHPUnit\CodeQuality\Rector\Class_\PreferPHPUnitThisCallRector;
 use Rector\PHPUnit\PHPUnit60\Rector\ClassMethod\AddDoesNotPerformAssertionToNonAssertingTestRector;
 use Rector\PHPUnit\Set\PHPUnitSetList;
+use Rector\PostRector\Rector\NameImportingPostRector;
 use Rector\Renaming\Rector\Name\RenameClassRector;
 use Rector\Set\ValueObject\DowngradeLevelSetList;
 use Rector\Set\ValueObject\SetList;
@@ -72,6 +73,10 @@ return RectorConfig::configure()
     ->withSkip([
         // AddDoesNotPerformAssertionToNonAssertingTestRector::class => [
         //     __DIR__.'/tests/Rector/AbstractRectorTestCase.php',
+        // ],
+        __DIR__.'/src/Rector/StaticCall/RenameStaticMethodRector.php',
+        // NameImportingPostRector::class => [
+        //     __DIR__.'/src/Rector/StaticCall/RenameStaticMethodRector.php',
         // ],
         DowngradeReflectionMethodHasPrototypeRector::class => [
             __DIR__.'/src/Rector/FunctionLike/RenameGarbageParamNameRector.php',
@@ -125,7 +130,7 @@ return RectorConfig::configure()
     //     phpunitMockToStub: true,
     // )
     ->withSets([
-        Guanguans\RectorRules\Set\SetList::ALL,
+        // Guanguans\RectorRules\Set\SetList::ALL,
         PHPUnitSetList::ANNOTATIONS_TO_ATTRIBUTES,
         PHPUnitSetList::PHPUNIT_CODE_QUALITY,
         PHPUnitSetList::PHPUNIT_NARROW_ASSERTS,
@@ -141,7 +146,6 @@ return RectorConfig::configure()
         SetList::NAMED_ARGS,
         // SetList::CARBON,
         SetList::RECTOR_PRESET,
-        SetList::PHP_POLYFILLS,
     ])
     ->withRules([])
     ->withConfiguredRule(

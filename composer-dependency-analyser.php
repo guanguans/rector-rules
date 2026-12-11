@@ -37,6 +37,11 @@ return (new Configuration)
         [ErrorType::DEV_DEPENDENCY_IN_PROD]
     )
     ->ignoreErrorsOnPackageAndPaths(
+        'symfony/console',
+        [__DIR__.'/src/Support/SymfonyStyleFactory.php'],
+        [ErrorType::SHADOW_DEPENDENCY]
+    )
+    ->ignoreErrorsOnPackageAndPaths(
         'symfony/http-foundation',
         [__DIR__.'/src/Rector/Scalar/ScalarValueToConstFetchOfResponseRector.php'],
         [ErrorType::DEV_DEPENDENCY_IN_PROD]

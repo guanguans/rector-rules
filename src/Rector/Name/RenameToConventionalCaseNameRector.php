@@ -18,6 +18,7 @@ namespace Guanguans\RectorRules\Rector\Name;
 
 use Guanguans\RectorRules\Exception\RectorErrorException;
 use Guanguans\RectorRules\Rector\AbstractRector;
+use Guanguans\RectorRules\Support\SymfonyStyleFactory;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use PhpParser\Error;
@@ -50,7 +51,6 @@ use PhpParser\Node\Stmt\TraitUse;
 use PhpParser\Node\Stmt\Use_;
 use PhpParser\Node\UseItem;
 use PHPStan\Analyser\Scope;
-use Rector\Console\Style\SymfonyStyleFactory;
 use Rector\Contract\Rector\ConfigurableRectorInterface;
 use Rector\NodeTypeResolver\Node\AttributeKey;
 use Rector\PHPStan\ScopeFetcher;
@@ -135,21 +135,19 @@ final class RenameToConventionalCaseNameRector extends AbstractRector implements
              * @throws \ReflectionException
              */
             function (SymfonyStyleFactory $symfonyStyleFactory): void { // @codeCoverageIgnoreStart
-                $rectorStyle = $symfonyStyleFactory->create();
+                $symfonyStyle = $symfonyStyleFactory->create();
 
-                $reflectionClass = (new \ReflectionObject($rectorStyle))->getParentClass();
-                \assert($reflectionClass instanceof \ReflectionClass);
-                $reflectionProperty = $reflectionClass->getProperty('input');
+                $reflectionProperty = (new \ReflectionObject($symfonyStyle))->getProperty('input');
                 \PHP_VERSION_ID < PhpVersion::PHP_81 and $reflectionProperty->setAccessible(true);
-                $input = $reflectionProperty->getValue($rectorStyle);
+                $input = $reflectionProperty->getValue($symfonyStyle);
                 // \assert($input instanceof \Symfony\Component\Console\Input\InputInterface);
 
                 if (
                     $this->collecting->hasErrors()
-                    && $rectorStyle->isDebug()
+                    && $symfonyStyle->isDebug()
                     && $input->getParameterOption('--output-format', $default = 'console', true) === $default
                 ) {
-                    $rectorStyle->warning(
+                    $symfonyStyle->warning(
                         collect($this->collecting->getErrors())
                             ->map(static fn (Error $error): string => $error->getRawMessage())
                             // ->map(static fn (Error $error): string => $error->getMessage())
@@ -822,6 +820,10 @@ final class RenameToConventionalCaseNameRector extends AbstractRector implements
 
     private function hasFuncCallIndexStringArg(FuncCall $funcCallNode, int $index): bool
     {
+        if ($funcCallNode->isFirstClassCallable()) {
+            return false;
+        }
+
         /**
          * @see \Rector\Application\NodeAttributeReIndexer::reIndexNodeAttributes()
          *
@@ -852,6 +854,10 @@ final class RenameToConventionalCaseNameRector extends AbstractRector implements
 
     // private function hasFuncCallNameStringArg(FuncCall $funcCallNode, string $name): bool
     // {
+    //     if ($funcCallNode->isFirstClassCallable()) {
+    //         return false;
+    //     }
+    //
     //     foreach ($funcCallNode->args as $argNode) {
     //         if (
     //             $argNode instanceof Arg
