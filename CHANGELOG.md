@@ -8,6 +8,12 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 
+<a name="1.10.11"></a>
+## [1.10.11] - 2026-12-12
+### 💅 Code Refactorings
+- **style:** extract SymfonyStyleFactory with TTY detection ([ddefd28](https://github.com/guanguans/rector-rules/commit/ddefd28))
+
+
 <a name="1.10.10"></a>
 ## [1.10.10] - 2026-11-27
 ### 💅 Code Refactorings
@@ -393,7 +399,8 @@ All notable changes to this project will be documented in this file.
 - Merge pull request [#1](https://github.com/guanguans/rector-rules/issues/1) from guanguans/dependabot/composer/rector/jack-tw-0.4or-tw-0.5
 
 
-[Unreleased]: https://github.com/guanguans/rector-rules/compare/1.10.10...HEAD
+[Unreleased]: https://github.com/guanguans/rector-rules/compare/1.10.11...HEAD
+[1.10.11]: https://github.com/guanguans/rector-rules/compare/1.10.10...1.10.11
 [1.10.10]: https://github.com/guanguans/rector-rules/compare/1.10.9...1.10.10
 [1.10.9]: https://github.com/guanguans/rector-rules/compare/1.10.8...1.10.9
 [1.10.8]: https://github.com/guanguans/rector-rules/compare/1.10.7...1.10.8
