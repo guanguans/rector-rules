@@ -8,6 +8,12 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 
+<a name="1.10.12"></a>
+## [1.10.12] - 2026-12-12
+### ✨ Features
+- **Rector:** add RemoveTraitUseRector to remove specified traits ([a1f47b0](https://github.com/guanguans/rector-rules/commit/a1f47b0))
+
+
 <a name="1.10.11"></a>
 ## [1.10.11] - 2026-12-12
 ### 💅 Code Refactorings
@@ -399,7 +405,8 @@ All notable changes to this project will be documented in this file.
 - Merge pull request [#1](https://github.com/guanguans/rector-rules/issues/1) from guanguans/dependabot/composer/rector/jack-tw-0.4or-tw-0.5
 
 
-[Unreleased]: https://github.com/guanguans/rector-rules/compare/1.10.11...HEAD
+[Unreleased]: https://github.com/guanguans/rector-rules/compare/1.10.12...HEAD
+[1.10.12]: https://github.com/guanguans/rector-rules/compare/1.10.11...1.10.12
 [1.10.11]: https://github.com/guanguans/rector-rules/compare/1.10.10...1.10.11
 [1.10.10]: https://github.com/guanguans/rector-rules/compare/1.10.9...1.10.10
 [1.10.9]: https://github.com/guanguans/rector-rules/compare/1.10.8...1.10.9
