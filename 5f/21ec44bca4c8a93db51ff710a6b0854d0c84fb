@@ -1,0 +1,44 @@
+tests/Rector/Class_/RemoveTraitUseRector/config/configured_rule.php
+  h_f374ed0b3ee0f5 1-28
+src/Rector/Class_/RemoveTraitUseRector.php
+  h_f374ed0b3ee0f5 1-80,82-83,103-106
+  s_08cbcee098bf38::t_a280b5344f90ec 81,85,87
+  s_08cbcee098bf38::t_4029f155a61596 86,109
+  s_08cbcee098bf38::t_eba3c916f0cc53 84,107
+  s_08cbcee098bf38::t_147133468e2453 89,91,93,95,97,99
+  s_08cbcee098bf38::t_4106bd1a98dd28 100-102
+  s_08cbcee098bf38::t_32cca1f4ff7a6c 88
+  s_08cbcee098bf38::t_a1f2015b29d869 96
+  s_08cbcee098bf38::t_82a1bae2e46b51 98
+  s_08cbcee098bf38::t_362e8142cf8c02 90
+  s_08cbcee098bf38::t_4e41e3538a37ba 94
+  s_08cbcee098bf38::t_79e63f30d71dee 108
+  s_08cbcee098bf38::t_79893e13cabc3d 92
+tests/Rector/Class_/RemoveTraitUseRector/RemoveTraitUseRectorTest.php
+  h_f374ed0b3ee0f5 1-36
+tests/Rector/Class_/RemoveTraitUseRector/Fixture/fixture_union_type.php.inc
+  h_f374ed0b3ee0f5 1-62
+tests/Rector/Class_/RemoveTraitUseRector/Fixture/fixture.php.inc
+  h_f374ed0b3ee0f5 1-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5f21ec44bca4c8a93db51ff710a6b0854d0c84fb",
+  "prompts": {},
+  "humans": {
+    "h_f374ed0b3ee0f5": {
+      "author": "guanguans <ityaozm@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_08cbcee098bf38": {
+      "agent_id": {
+        "tool": "github-copilot-jetbrains",
+        "id": "1797085881816",
+        "model": "unknown"
+      },
+      "human_author": null
+    }
+  }
+}
