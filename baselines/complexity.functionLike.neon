@@ -1,4 +1,4 @@
-# total 1 error
+# total 2 errors
 
 parameters:
     ignoreErrors:
@@ -6,3 +6,8 @@ parameters:
             message: '#^Cognitive complexity for "Guanguans\\RectorRules\\Rector\\Array_\\UpdateRectorCodeSamplesFromFixturesRector\:\:doRefactor\(\)" is 11, keep it under 10$#'
             count: 1
             path: ../src/Rector/Array_/UpdateRectorCodeSamplesFromFixturesRector.php
+
+        -
+            message: '#^Cognitive complexity for "Guanguans\\RectorRules\\Rector\\Class_\\RemoveTraitUseRector\:\:refactor\(\)" is 11, keep it under 10$#'
+            count: 1
+            path: ../src/Rector/Class_/RemoveTraitUseRector.php

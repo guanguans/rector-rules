@@ -1,4 +1,4 @@
-# 23 Rules Overview
+# 24 Rules Overview
 
 <br>
 
@@ -6,7 +6,7 @@
 
 - [Array](#array) (3)
 
-- [Class](#class) (2)
+- [Class](#class) (3)
 
 - [ClassLike](#classlike) (1)
 
@@ -119,6 +119,28 @@ Update rector code samples from fixtures
 <br>
 
 ## Class
+
+### RemoveTraitUseRector
+
+Remove trait use
+
+:wrench: **configure it!**
+
+- class: [`Guanguans\RectorRules\Rector\Class_\RemoveTraitUseRector`](../src/Rector/Class_/RemoveTraitUseRector.php)
+
+```diff
+ /** @noinspection ALL */
+ namespace Guanguans\RectorRulesTests\Rector\Class_\RemoveTraitUseRector\Fixture;
+
+ use Guanguans\RectorRulesTests\Rector\Class_\RemoveTraitUseRector\Source\TraitToBeRemoved;
+
+ class SomeClass
+ {
+-    use TraitToBeRemoved;
+ }
+```
+
+<br>
 
 ### UpdatePHPStanMethodNodeParamDocblockFromNodeTypesRector
 

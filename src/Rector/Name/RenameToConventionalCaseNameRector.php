@@ -55,6 +55,7 @@ use Rector\Contract\Rector\ConfigurableRectorInterface;
 use Rector\NodeTypeResolver\Node\AttributeKey;
 use Rector\PHPStan\ScopeFetcher;
 use Rector\ValueObject\PhpVersion;
+use Symfony\Component\Console\Input\InputInterface;
 use Symplify\RuleDocGenerator\ValueObject\CodeSample\ConfiguredCodeSample;
 use Webmozart\Assert\Assert;
 use function Guanguans\RectorRules\Support\is_instance_of_any;
@@ -140,7 +141,7 @@ final class RenameToConventionalCaseNameRector extends AbstractRector implements
                 $reflectionProperty = (new \ReflectionObject($symfonyStyle))->getProperty('input');
                 \PHP_VERSION_ID < PhpVersion::PHP_81 and $reflectionProperty->setAccessible(true);
                 $input = $reflectionProperty->getValue($symfonyStyle);
-                // \assert($input instanceof \Symfony\Component\Console\Input\InputInterface);
+                \assert($input instanceof InputInterface);
 
                 if (
                     $this->collecting->hasErrors()

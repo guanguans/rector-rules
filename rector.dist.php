@@ -32,11 +32,8 @@ use Rector\DowngradePhp80\Rector\FuncCall\DowngradeStrStartsWithRector;
 use Rector\DowngradePhp81\Rector\FuncCall\DowngradeArrayIsListRector;
 use Rector\DowngradePhp82\Rector\MethodCall\DowngradeReflectionMethodHasPrototypeRector;
 use Rector\DowngradePhp85\Rector\FuncCall\DowngradeArrayFirstLastRector;
-use Rector\Php55\Rector\String_\StringClassNameToClassConstantRector;
 use Rector\PHPUnit\CodeQuality\Rector\Class_\PreferPHPUnitThisCallRector;
-use Rector\PHPUnit\PHPUnit60\Rector\ClassMethod\AddDoesNotPerformAssertionToNonAssertingTestRector;
 use Rector\PHPUnit\Set\PHPUnitSetList;
-use Rector\PostRector\Rector\NameImportingPostRector;
 use Rector\Renaming\Rector\Name\RenameClassRector;
 use Rector\Set\ValueObject\DowngradeLevelSetList;
 use Rector\Set\ValueObject\SetList;
@@ -60,10 +57,6 @@ return RectorConfig::configure()
         DowngradeStrStartsWithRector::class,
     ])
     ->withSkip([
-        // PHP Fatal error:  Uncaught Error: Class 'WeakMap' not found in vendor/rector/rector/
-        // vendor/rector/rector-phpunit/src/NodeAnalyzer/LifecycleMethodAssertAnalyzer.php:58
-        AddDoesNotPerformAssertionToNonAssertingTestRector::class,
-
         /** @see SortListItemOfSameScalarTypeRector */
         LogicalToBooleanRector::class,
         NewlineBetweenClassLikeStmtsRector::class,
@@ -71,13 +64,6 @@ return RectorConfig::configure()
         SplitDoubleAssignRector::class,
     ])
     ->withSkip([
-        // AddDoesNotPerformAssertionToNonAssertingTestRector::class => [
-        //     __DIR__.'/tests/Rector/AbstractRectorTestCase.php',
-        // ],
-        __DIR__.'/src/Rector/StaticCall/RenameStaticMethodRector.php',
-        // NameImportingPostRector::class => [
-        //     __DIR__.'/src/Rector/StaticCall/RenameStaticMethodRector.php',
-        // ],
         DowngradeReflectionMethodHasPrototypeRector::class => [
             __DIR__.'/src/Rector/FunctionLike/RenameGarbageParamNameRector.php',
         ],
@@ -90,9 +76,6 @@ return RectorConfig::configure()
         ],
         SortListItemOfSameScalarTypeRector::class => [
             __DIR__.'/src/Rector/Array_/UpdateRectorCodeSamplesFromFixturesRector.php',
-        ],
-        StringClassNameToClassConstantRector::class => [
-            // __DIR__.'/src/Rector/StaticCall/RenameStaticMethodRector.php',
         ],
         StringToClassConstantRector::class => [
             __DIR__.'/src/Rector/Name/RenameToConventionalCaseNameRector.php',
@@ -130,7 +113,7 @@ return RectorConfig::configure()
     //     phpunitMockToStub: true,
     // )
     ->withSets([
-        // Guanguans\RectorRules\Set\SetList::ALL,
+        Guanguans\RectorRules\Set\SetList::ALL,
         PHPUnitSetList::ANNOTATIONS_TO_ATTRIBUTES,
         PHPUnitSetList::PHPUNIT_CODE_QUALITY,
         PHPUnitSetList::PHPUNIT_NARROW_ASSERTS,

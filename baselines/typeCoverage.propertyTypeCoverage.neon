@@ -3,6 +3,6 @@
 parameters:
     ignoreErrors:
         -
-            message: '#^Out of 48 possible property types, only 46 \- 95\.8 %% actually have it\. Add more property types to get over 100 %%$#'
+            message: '#^Out of 49 possible property types, only 47 \- 95\.9 %% actually have it\. Add more property types to get over 100 %%$#'
             count: 2
             path: ../src/ValueObject/ScalarValueToConstFetch.php
